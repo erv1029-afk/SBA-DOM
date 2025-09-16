@@ -68,8 +68,36 @@ const movies = {
 const genreButtons = document.querySelectorAll("button[data-genre]");
 const movieCard = document.getElementById("movie-card");
 const title = document.getElementById("movie-title");
-const description = document.getElementById("movie-description"); // Optional
 const image = document.getElementById("movie-image"); // Optional
+
+<form id="movie-quiz">
+  <h2>🎥 Movie Mood Quiz</h2>
+
+  <label for="mood">What's your mood tonight?</label>
+  <select id="mood" required>
+    <option value="">--Choose one--</option>
+    <option value="chill">Chill</option>
+    <option value="intense">Intense</option>
+    <option value="romantic">Romantic</option>
+  </select>
+
+  <label for="subtitles">Do you want subtitles?</label>
+  <select id="subtitles" required>
+    <option value="">--Choose one--</option>
+    <option value="yes">Yes</option>
+    <option value="no">No</option>
+  </select>
+
+  <label for="ending">What kind of ending do you want?</label>
+  <select id="ending" required>
+    <option value="">--Choose one--</option>
+    <option value="happy">Happy</option>
+    <option value="bittersweet">Bittersweet</option>
+    <option value="twist">Twist</option>
+  </select>
+
+  <button type="submit">Find My Movie</button>
+</form>
 
 genreButtons.forEach(button => {
   button.addEventListener("click", () => {
