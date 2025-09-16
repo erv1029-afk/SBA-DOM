@@ -83,36 +83,7 @@ const lastGenre = genreButtons[0].parentNode.lastChild;
 const nextGenre = genreButtons[0].nextElementSibling;
 
 
-
-<form id="movie-quiz">
-  <h2>🎥 Movie Mood Quiz</h2>
-
-  <label for="mood">What's your mood tonight?</label>
-  <select id="mood" required>
-    <option value="">--Choose one--</option>
-    <option value="chill">Chill</option>
-    <option value="intense">Intense</option>
-    <option value="romantic">Romantic</option>
-  </select>
-
-  <label for="subtitles">Do you want subtitles?</label>
-  <select id="subtitles" required>
-    <option value="">--Choose one--</option>
-    <option value="yes">Yes</option>
-    <option value="no">No</option>
-  </select>
-
-  <label for="ending">What kind of ending do you want?</label>
-  <select id="ending" required>
-    <option value="">--Choose one--</option>
-    <option value="happy">Happy</option>
-    <option value="bittersweet">Bittersweet</option>
-    <option value="twist">Twist</option>
-  </select>
-
-  <button type="submit">Find My Movie</button>
-</form>
-
+// Genre button logic
 genreButtons.forEach(button => {
   button.addEventListener("click", () => {
     const genre = button.dataset.genre;
@@ -120,57 +91,51 @@ genreButtons.forEach(button => {
     const randomMovie = genreList[Math.floor(Math.random() * genreList.length)];
 
     title.textContent = randomMovie;
-    image.src = ""; // Add image logic later if desired
-    description.textContent = ""; // Add description logic later if desired
+    image.setAttribute("src", "poster.jpg"); // Placeholder
+    description.textContent = ""; // Add later
+    movieCard.className = `genre-${genre}`;
     movieCard.classList.remove("hidden");
+
+    // Append to suggestion list
+    const newItem = document.createElement("li");
+    newItem.textContent = randomMovie;
+    suggestionList.appendChild(newItem);
+
+    // Clone template
+    const clone = template.content.cloneNode(true);
+    clone.querySelector(".title").textContent = randomMovie;
+    movieDisplay.appendChild(clone);
   });
 });
 
-document.getElementById("surprise-btn").addEventListener("click", () => {
+// Surprise button logic
+surpriseBtn.addEventListener("click", () => {
   const allMovies = Object.values(movies).flat();
   const randomMovie = allMovies[Math.floor(Math.random() * allMovies.length)];
 
   title.textContent = randomMovie;
-  image.src = "";
+  image.setAttribute("src", "poster.jpg");
   description.textContent = "";
+  movieCard.className = "genre-surprise";
   movieCard.classList.remove("hidden");
+
+  alert("Enjoy your movie!");
 });
 
-const movieCard = document.getElementById("movie-card");
-
-const genreButtons = document.querySelectorAll(".genre-btn");
-
-const firstGenre = genreButtons[0].parentNode.firstChild;
-const lastGenre = genreButtons[0].parentNode.lastChild;
-const nextGenre = genreButtons[0].nextElementSibling;
-
-genreButtons.forEach(button => {
-  button.addEventListener("click", handleGenreClick);
-});
-
-const suggestionList = document.getElementById("suggestions");
-const newItem = document.createElement("li");
-newItem.textContent = randomMovie;
-suggestionList.appendChild(newItem);
-
-const template = document.getElementById("movie-template");
-const clone = template.content.cloneNode(true);
-clone.querySelector(".title").textContent = randomMovie;
-document.getElementById("movie-display").appendChild(clone);
-
-movieCard.classList.add("genre-horror"); // or remove/add dynamically
-
-document.getElementById("movie-image").setAttribute("src", "poster.jpg");
-
-document.getElementById("surprise-btn").addEventListener("click", handleSurprise);
-document.getElementById("genre-form").addEventListener("submit", handleFormSubmit);
-
-alert("Enjoy your movie!");
-
+// Quiz form logic
 form.addEventListener("submit", e => {
-  const input = document.querySelector("input[name='username']");
-  if (input.value.length < 3) {
-    e.preventDefault();
-    alert("Name must be at least 3 characters.");
+  e.preventDefault();
+
+  const mood = document.getElementById("mood").value;
+  const subtitles = document.getElementById("subtitles").value;
+  const ending = document.getElementById("ending").value;
+
+  if (!mood || !subtitles || !ending) {
+    alert("Please answer all questions.");
+    return;
   }
+
+  // Placeholder logic — you can filter movies based on these later
+  alert(`You're in a ${mood} mood, want subtitles: ${subtitles}, and prefer a ${ending} ending.`);
 });
+
