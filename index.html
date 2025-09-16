@@ -25,6 +25,13 @@
       </div>
     </section>
 
+       <template id="movie-template">
+  <div class="movie-card">
+    <h3 class="title"></h3>
+    <p class="description"></p>
+  </div>
+</template>
+
     <section class="movie-display">
       <h2>Your Movie Pick</h2>
       <div id="movie-card" class="hidden">
@@ -34,10 +41,14 @@
       </div>
     </section>
 
+ 
+
     <section class="surprise">
       <button id="surprise-btn">🎲 Surprise Me!</button>
     </section>
   </main>
+
+  <input type="text" name="username" required minlength="3" />
 
   <footer>
     <p>Made with popcorn and JavaScript 🍿</p>

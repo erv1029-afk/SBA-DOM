@@ -95,3 +95,40 @@ document.getElementById("surprise-btn").addEventListener("click", () => {
 });
 
 const movieCard = document.getElementById("movie-card");
+
+const genreButtons = document.querySelectorAll(".genre-btn");
+
+const firstGenre = genreButtons[0].parentNode.firstChild;
+const lastGenre = genreButtons[0].parentNode.lastChild;
+const nextGenre = genreButtons[0].nextElementSibling;
+
+genreButtons.forEach(button => {
+  button.addEventListener("click", handleGenreClick);
+});
+
+const suggestionList = document.getElementById("suggestions");
+const newItem = document.createElement("li");
+newItem.textContent = randomMovie;
+suggestionList.appendChild(newItem);
+
+const template = document.getElementById("movie-template");
+const clone = template.content.cloneNode(true);
+clone.querySelector(".title").textContent = randomMovie;
+document.getElementById("movie-display").appendChild(clone);
+
+movieCard.classList.add("genre-horror"); // or remove/add dynamically
+
+document.getElementById("movie-image").setAttribute("src", "poster.jpg");
+
+document.getElementById("surprise-btn").addEventListener("click", handleSurprise);
+document.getElementById("genre-form").addEventListener("submit", handleFormSubmit);
+
+alert("Enjoy your movie!");
+
+form.addEventListener("submit", e => {
+  const input = document.querySelector("input[name='username']");
+  if (input.value.length < 3) {
+    e.preventDefault();
+    alert("Name must be at least 3 characters.");
+  }
+});

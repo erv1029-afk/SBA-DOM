@@ -5,6 +5,7 @@
   font-weight: bold;
   cursor: pointer;
   transition: all 0.3s ease;
+  border-radius: 5px;
 }
 
 /* Horror: black background, red text */
@@ -19,8 +20,32 @@
   color: black;
 }
 
-/* Optional: Add hover effects */
+/* Foreign: green background, ultramarine text */
+.genre-btn.foreign {
+  background-color: green;
+  color: #3F00FF; /* Ultramarine */
+}
+
+/* Comedy: deep purple background, soft pink text */
+.genre-btn.comedy {
+  background-color: #261447;
+  color: #E0E1E9;
+}
+
+/* Action: orange background, blue text */
+.genre-btn.action {
+  background-color: orange;
+  color: blue;
+}
+
+/* Drama: purple background, white text */
+.genre-btn.drama {
+  background-color: purple;
+  color: white;
+}
+
+/* Shared hover effect */
 .genre-btn:hover {
   transform: scale(1.05);
-  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
