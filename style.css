@@ -38,7 +38,7 @@ header {
 /* Foreign: green background, ultramarine text */
 .genre-btn.foreign {
   background-color: green;
-  color: #3F00FF; /* Ultramarine */
+  color: #fffacf; /* Ultramarine */
 }
 
 /* Comedy: deep purple background, soft pink text */
@@ -63,4 +63,11 @@ header {
 .genre-btn:hover {
   transform: scale(1.05);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 1rem;
+  color: #333;
 }
