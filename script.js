@@ -65,10 +65,24 @@ const movies = {
   ]
 };
 
+// Cache elements
 const genreButtons = document.querySelectorAll("button[data-genre]");
 const movieCard = document.getElementById("movie-card");
 const title = document.getElementById("movie-title");
-const image = document.getElementById("movie-image"); // Optional
+const image = document.getElementById("movie-image");
+const description = document.getElementById("movie-description"); // Optional
+const surpriseBtn = document.getElementById("surprise-btn");
+const suggestionList = document.getElementById("suggestions");
+const template = document.getElementById("movie-template");
+const movieDisplay = document.getElementById("movie-display");
+const form = document.getElementById("movie-quiz");
+
+// DOM navigation example
+const firstGenre = genreButtons[0].parentNode.firstChild;
+const lastGenre = genreButtons[0].parentNode.lastChild;
+const nextGenre = genreButtons[0].nextElementSibling;
+
+
 
 <form id="movie-quiz">
   <h2>🎥 Movie Mood Quiz</h2>
