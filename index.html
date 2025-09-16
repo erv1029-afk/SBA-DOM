@@ -25,6 +25,40 @@
       </div>
     </section>
 
+      <!-- Mood Quiz -->
+    <section class="quiz-section">
+      <h2>🎥 Movie Mood Quiz</h2>
+      <form id="movie-quiz">
+        <label for="mood">What's your mood tonight?</label>
+        <select id="mood" required>
+          <option value="">--Choose one--</option>
+          <option value="chill">Chill</option>
+          <option value="intense">Intense</option>
+          <option value="romantic">Romantic</option>
+        </select>
+
+        <label for="subtitles">Do you want subtitles?</label>
+        <select id="subtitles" required>
+          <option value="">--Choose one--</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+
+        <label for="ending">What kind of ending do you want?</label>
+        <select id="ending" required>
+          <option value="">--Choose one--</option>
+          <option value="happy">Happy</option>
+          <option value="bittersweet">Bittersweet</option>
+          <option value="twist">Twist</option>
+        </select>
+
+        <button type="submit">Find My Movie</button>
+      </form>
+    </section>
+
+
+
+
        <template id="movie-template">
   <div class="movie-card">
     <h3 class="title"></h3>
@@ -40,15 +74,34 @@
         <p id="movie-description"></p>
       </div>
     </section>
+   <!-- Movie Display -->
+    <section class="movie-display">
+      <h2>Your Movie Pick</h2>
+      <div id="movie-card" class="hidden">
+        <h3 id="movie-title"></h3>
+        <img id="movie-image" src="" alt="Movie Poster" style="display: none;" />
+        <p id="movie-description"></p>
+      </div>
+    </section>
 
- 
-
+    <!-- Surprise Button -->
     <section class="surprise">
       <button id="surprise-btn">🎲 Surprise Me!</button>
     </section>
+
+    <!-- Suggestions List (Optional) -->
+    <section>
+      <ul id="suggestions"></ul>
+    </section>
   </main>
 
-  <input type="text" name="username" required minlength="3" />
+  <!-- Template for Cloning -->
+  <template id="movie-template">
+    <div class="movie-card">
+      <h3 class="title"></h3>
+      <p class="description"></p>
+    </div>
+  </template>
 
   <footer>
     <p>Made with popcorn and JavaScript 🍿</p>
