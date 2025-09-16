@@ -1,21 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=
-    , initial-scale=1.0">
-    <title>Movie Night Picker </title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Night Picker</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    
+  <header>
+    <h1>🎬 Movie Night Picker</h1>
+    <p>Choose your vibe and let the magic happen.</p>
+  </header>
 
+  <main>
+    <section class="category-selector">
+      <h2>Select a Genre</h2>
+      <div class="buttons">
+        <button data-genre="foreign">Foreign</button>
+        <button data-genre="horror">Horror</button>
+        <button data-genre="comedy">Comedy</button>
+        <button data-genre="romance">Romance</button>
+        <button data-genre="action">Action</button>
+        <button data-genre="drama">Drama</button>
+      </div>
+    </section>
 
+    <section class="movie-display">
+      <h2>Your Movie Pick</h2>
+      <div id="movie-card" class="hidden">
+        <h3 id="movie-title"></h3>
+        <img id="movie-image" src="" alt="Movie Poster" />
+        <p id="movie-description"></p>
+      </div>
+    </section>
 
+    <section class="surprise">
+      <button id="surprise-btn">🎲 Surprise Me!</button>
+    </section>
+  </main>
 
+  <footer>
+    <p>Made with popcorn and JavaScript 🍿</p>
+  </footer>
 
-
-
-    <script link="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

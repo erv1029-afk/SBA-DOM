@@ -1,0 +1,26 @@
+.genre-btn {
+  padding: 10px 20px;
+  margin: 5px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Horror: black background, red text */
+.genre-btn.horror {
+  background-color: black;
+  color: red;
+}
+
+/* Romance: pink background, black text */
+.genre-btn.romance {
+  background-color: pink;
+  color: black;
+}
+
+/* Optional: Add hover effects */
+.genre-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
