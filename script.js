@@ -1,69 +1,219 @@
-const movies = {
-  foreign: [
-    "Pan's Labyrinth",
-    "Spirited Away",
-    "Slumdog Millionaire",
-    "Crouching Tiger Hidden Dragon",
-    "Parasite",
-    "Animal",
-    "City of God",
-    "Kabhi Khushi Kabhie Gham"
-  ],
-  horror: [
-    "The Shining",
-    "Saw",
-    "The Ring",
-    "IT",
-    "A Nightmare on Elm Street",
-    "The Others",
-    "Carrie",
-    "The Exorcist",
-    "Scream"
-  ],
-  comedy: [
-    "Mrs. Doubtfire",
-    "Liar Liar",
-    "Napoleon Dynamite",
-    "White Chicks",
-    "Friday",
-    "Bad Boys",
-    "American Pie",
-    "Beetlejuice",
-    "Rush Hour"
-  ],
-  romance: [
-    "The Notebook",
-    "Titanic",
-    "Dirty Dancing",
-    "Ghost",
-    "Cry Baby",
-    "Casablanca",
-    "Jerry Maguire",
-    "Pretty Woman",
-    "My Girl"
-  ],
-  action: [
-    "The Matrix",
-    "Gladiator",
-    "Fast and the Furious",
-    "Scarface",
-    "Lord of the Rings",
-    "Star Wars",
-    "Saving Private Ryan",
-    "X-Men",
-    "Men in Black"
-  ],
-  drama: [
-    "The Green Mile",
-    "The Shawshank Redemption",
-    "The Godfather",
-    "Schindler's List",
-    "Catch Me If You Can",
-    "A Beautiful Mind",
-    "Dead Poets Society",
-    "American History X"
-  ]
-};
+const movieDetails = {
+  foreign: {
+    "Spirited Away": {
+      image: "images/spirited-away.jpg",
+      description: "A young girl enters a magical world of spirits and must find her way back."
+    },
+    "Slumdog Millionaire": {
+      image: "images/slumdog-millionaire.jpg",
+      description: "An orphan from Mumbai surprises everyone on a game show, revealing his life story."
+    },
+    "Crouching Tiger Hidden Dragon": {
+      image: "images/crouching-tiger.jpg",
+      description: "Two warriors chase a stolen sword and confront their past in a world of martial arts and mysticism."
+    },
+    "Parasite": {
+      image: "images/parasite.jpg",
+      description: "A poor family schemes their way into a wealthy household, leading to unexpected consequences."
+    },
+    "Animal": {
+      image: "images/animal.jpg",
+      description: "A gritty tale of survival and vengeance in the underbelly of society."
+    },
+    "City of God": {
+      image: "images/city-of-god.jpg",
+      description: "Two boys grow up in a violent Brazilian neighborhood and take different paths."
+    },
+    "Kabhi Khushi Kabhie Gham": {
+      image: "images/k3g.jpg",
+      description: "A family saga of love, tradition, and reconciliation across generations."
+    },
+    "Pan's Labyrinth": {
+      image: "images/pans-labyrinth.jpg",
+      description: "A young girl escapes into a dark fantasy world during the Spanish Civil War."
+    }
+  },
+
+  horror: {
+    "The Shining": {
+      image: "images/the-shining.jpg",
+      description: "A haunted hotel drives a man into madness while his family fights to survive."
+    },
+    "Saw": {
+      image: "images/saw.jpg",
+      description: "Strangers wake up in a deadly trap and must solve twisted puzzles to escape."
+    },
+    "The Ring": {
+      image: "images/the-ring.jpg",
+      description: "A cursed videotape brings death to anyone who watches it unless they solve its mystery."
+    },
+    "IT": {
+      image: "images/it.jpg",
+      description: "A shape-shifting clown terrorizes children in a small town, feeding on their fears."
+    },
+    "A Nightmare on Elm Street": {
+      image: "images/nightmare-on-elm-street.jpg",
+      description: "Teens are hunted in their dreams by a vengeful spirit with a bladed glove."
+    },
+    "The Others": {
+      image: "images/the-others.jpg",
+      description: "A woman and her children live in a dark mansion with secrets lurking in the shadows."
+    },
+    "Carrie": {
+      image: "images/carrie.jpg",
+      description: "A bullied teen with telekinetic powers unleashes terror at prom."
+    },
+    "The Exorcist": {
+      image: "images/the-exorcist.jpg",
+      description: "A young girl is possessed by a demon, and two priests attempt a harrowing exorcism."
+    },
+    "Scream": {
+      image: "images/scream.jpg",
+      description: "A masked killer stalks teens in a meta-horror whodunit."
+    }
+  },
+
+  comedy: {
+    "Mrs. Doubtfire": {
+      image: "images/mrs-doubtfire.jpg",
+      description: "A father disguises himself as a nanny to stay close to his children after divorce."
+    },
+    "Liar Liar": {
+      image: "images/liar-liar.jpg",
+      description: "A lawyer is cursed to tell the truth for 24 hours, turning his life upside down."
+    },
+    "Napoleon Dynamite": {
+      image: "images/napoleon-dynamite.jpg",
+      description: "An awkward teen navigates high school with quirky charm and dance moves."
+    },
+    "White Chicks": {
+      image: "images/white-chicks.jpg",
+      description: "Two FBI agents go undercover as socialites in a wild comedy of mistaken identity."
+    },
+    "Friday": {
+      image: "images/friday.jpg",
+      description: "Two friends spend a chaotic day in their neighborhood dealing with trouble and laughs."
+    },
+    "Bad Boys": {
+      image: "images/bad-boys.jpg",
+      description: "Miami detectives take on drug lords with explosive action and witty banter."
+    },
+    "American Pie": {
+      image: "images/american-pie.jpg",
+      description: "High school seniors make a pact to lose their virginity before graduation."
+    },
+    "Beetlejuice": {
+      image: "images/beetlejuice.jpg",
+      description: "A mischievous ghost helps a dead couple haunt their former home."
+    },
+    "Rush Hour": {
+      image: "images/rush-hour.jpg",
+      description: "A Hong Kong detective and an LA cop team up to solve a kidnapping case."
+    }
+  },
+
+  romance: {
+    "The Notebook": {
+      image: "images/the-notebook.jpg",
+      description: "A timeless love story unfolds between a poor boy and a rich girl in the 1940s."
+    },
+    "Titanic": {
+      image: "images/titanic.jpg",
+      description: "A romance blossoms aboard the doomed RMS Titanic."
+    },
+    "Dirty Dancing": {
+      image: "images/dirty-dancing.jpg",
+      description: "A young woman falls for her dance instructor during a summer retreat."
+    },
+    "Ghost": {
+      image: "images/ghost.jpg",
+      description: "A murdered man returns as a ghost to protect his beloved from danger."
+    },
+    "Cry Baby": {
+      image: "images/cry-baby.jpg",
+      description: "A rebellious teen with a heart of gold falls for a good girl in a musical romance."
+    },
+    "Casablanca": {
+      image: "images/casablanca.jpg",
+      description: "A nightclub owner must choose between love and resistance during WWII."
+    },
+    "Jerry Maguire": {
+      image: "images/jerry-maguire.jpg",
+      description: "A sports agent finds redemption through integrity, love, and one loyal client."
+    },
+    "Pretty Woman": {
+      image: "images/pretty-woman.jpg",
+      description: "A businessman falls for a spirited escort in a modern Cinderella story."
+    },
+    "My Girl": {
+      image: "images/my-girl.jpg",
+      description: "A young girl navigates friendship, loss, and growing up in the early '70s."
+    }
+  },
+
+  action: {
+    "The Matrix": {
+      image: "images/the-matrix.jpg",
+      description: "A hacker discovers reality is a simulation and joins a rebellion against machines."
+    },
+    "Gladiator": {
+      image: "images/gladiator.jpg",
+      description: "A betrayed Roman general seeks vengeance in the arena."
+    },
+    "Fast and the Furious": {
+      image: "images/fast-and-furious.jpg",
+      description: "Street racers get tangled in heists, loyalty, and high-octane action."
+    },
+    "Scarface": {
+      image: "images/scarface.jpg",
+      description: "An ambitious Cuban immigrant rises to power in Miami's drug underworld."
+    },
+    "Lord of the Rings": {
+      image: "images/lord-of-the-rings.jpg",
+      description: "A hobbit must destroy a powerful ring to save Middle-earth from darkness."
+    },
+    "Star Wars": {
+      image: "images/star-wars.jpg",
+      description: "A farm boy joins a rebellion to defeat an evil empire in a galaxy far, far away."
+    },
+    "Saving Private Ryan": {
+      image: "images/saving-private-ryan.jpg",
+      description: "A WWII squad searches for a missing soldier behind enemy lines."
+    },
+    "X-Men": {
+      image: "images/x-men.jpg",
+      description: "Mutants with extraordinary powers fight for acceptance in a divided world."
+    },
+    "Men in Black": {
+      image: "images/men-in-black.jpg",
+      description: "Agents protect Earth from alien threats while keeping their existence secret."
+    }
+  },
+
+  drama: {
+    "The Green Mile": {
+      image: "images/the-green-mile.jpg",
+      description: "A death row inmate possesses miraculous powers that change lives forever."
+    },
+    "The Shawshank Redemption": {
+      image: "images/shawshank-redemption.jpg",
+      description: "A banker wrongly imprisoned forms a life-changing friendship behind bars."
+    },
+    "The Godfather": {
+      image: "images/the-godfather.jpg",
+      description: "A mafia family navigates power, loyalty, and legacy in a criminal empire."
+    },
+    "Schindler's List": {
+      image: "images/schindlers-list.jpg",
+      description: "A businessman saves hundreds of Jews during the Holocaust by employing them."
+    },
+    "Catch Me If You Can": {
+      image: "images/catch-me-if-you-can.jpg",
+      description: "A teenage con artist eludes the FBI while impersonating professionals."
+    },
+    "A Beautiful Mind": {
+      image: "images/a-beautiful-mind.jpg",
+      description: "A brilliant mathematician battles schizophrenia while making
 
 // Cache elements
 const genreButtons = document.querySelectorAll("button[data-genre]");
@@ -102,9 +252,12 @@ genreButtons.forEach(button => {
     suggestionList.appendChild(newItem);
 
     // Clone template
-    const clone = template.content.cloneNode(true);
-    clone.querySelector(".title").textContent = randomMovie;
-    movieDisplay.appendChild(clone);
+   const clone = template.content.cloneNode(true);
+clone.querySelector(".title").textContent = randomMovie;
+if (details?.description) {
+  clone.querySelector(".description").textContent = details.description;
+}
+movieDisplay.appendChild(clone);
   });
 });
 
@@ -113,16 +266,21 @@ surpriseBtn.addEventListener("click", () => {
   const allMovies = Object.values(movies).flat();
   const randomMovie = allMovies[Math.floor(Math.random() * allMovies.length)];
 
+  const genre = Object.keys(movies).find(key => movies[key].includes(randomMovie));
+  const details = movieDetails[genre]?.[randomMovie];
+
   title.textContent = randomMovie;
-  image.setAttribute("src", "poster.jpg");
-  description.textContent = "";
-  movieCard.className = "genre-surprise";
+  image.setAttribute("src", details?.image || "images/default.jpg");
+  image.alt = `${randomMovie} Poster`;
+  description.textContent = details?.description || "No description available.";
+  movieCard.className = `genre-${genre || "surprise"}`;
   movieCard.classList.remove("hidden");
 
   alert("Enjoy your movie!");
 });
 
-// Quiz form logic
+
+//event listener
 form.addEventListener("submit", e => {
   e.preventDefault();
 
@@ -135,7 +293,18 @@ form.addEventListener("submit", e => {
     return;
   }
 
-  // Placeholder logic — you can filter movies based on these later
-  alert(`You're in a ${mood} mood, want subtitles: ${subtitles}, and prefer a ${ending} ending.`);
-});
+  let genre = mood === "chill" ? "foreign" :
+              mood === "intense" ? "drama" :
+              mood === "romantic" ? "romance" : "drama";
 
+  const genreList = movies[genre];
+  const randomMovie = genreList[Math.floor(Math.random() * genreList.length)];
+  const details = movieDetails[genre]?.[randomMovie];
+
+  title.textContent = randomMovie;
+  image.setAttribute("src", details?.image || "images/default.jpg");
+  image.alt = `${randomMovie} Poster`;
+  description.textContent = details?.description || "";
+  movieCard.className = `genre-${genre}`;
+  movieCard.classList.remove("hidden");
+});
