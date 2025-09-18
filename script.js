@@ -149,73 +149,74 @@ const movieDetails = {
       image: "images/my-girl.png",
       description: "A young girl navigates friendship, loss, and growing up in the early '70s."
     }
+  },
+
+  action: {
+    "The Matrix": {
+      image: "images/the-matrix.png",
+      description: "A hacker discovers reality is a simulation and joins a rebellion against machines."
+    },
+    "Gladiator": {
+      image: "images/gladiator.png",
+      description: "A betrayed Roman general seeks vengeance in the arena."
+    },
+    "Fast and the Furious": {
+      image: "images/fast-and-furious.png",
+      description: "Street racers get tangled in heists, loyalty, and high-octane action."
+    },
+    "Scarface": {
+      image: "images/scarface.png",
+      description: "An ambitious Cuban immigrant rises to power in Miami's drug underworld."
+    },
+    "Lord of the Rings": {
+      image: "images/lord-of-the-rings.png",
+      description: "A hobbit must destroy a powerful ring to save Middle-earth from darkness."
+    },
+    "Star Wars": {
+      image: "images/star-wars.png",
+      description: "A farm boy joins a rebellion to defeat an evil empire in a galaxy far, far away."
+    },
+    "Saving Private Ryan": {
+      image: "images/saving-private-ryan.png",
+      description: "A WWII squad searches for a missing soldier behind enemy lines."
+    },
+    "X-Men": {
+      image: "images/x-men.png",
+      description: "Mutants with extraordinary powers fight for acceptance in a divided world."
+    },
+    "Men in Black": {
+      image: "images/men-in-black.png",
+      description: "Agents protect Earth from alien threats while keeping their existence secret."
+    }
+  },
+
+  drama: {
+    "The Green Mile": {
+      image: "images/the-green-mile.png",
+      description: "A death row inmate possesses miraculous powers that change lives forever."
+    },
+    "The Shawshank Redemption": {
+      image: "images/shawshank-redemption.png",
+      description: "A banker wrongly imprisoned forms a life-changing friendship behind bars."
+    },
+    "The Godfather": {
+      image: "images/the-godfather.png",
+      description: "A mafia family navigates power, loyalty, and legacy in a criminal empire."
+    },
+    "Schindler's List": {
+      image: "images/schindlers-list.png",
+      description: "A businessman saves hundreds of Jews during the Holocaust by employing them."
+    },
+    "Catch Me If You Can": {
+      image: "images/catch-me-if-you-can.png",
+      description: "A teenage con artist eludes the FBI while impersonating professionals."
+    },
+    "A Beautiful Mind": {
+      image: "images/a-beautiful-mind.png",
+      description: "A brilliant mathematician battles schizophrenia while making groundbreaking discoveries."
+    }
   }
 };
-action: {
-  "The Matrix": {
-    image: "images/the-matrix.png",
-    description: "A hacker discovers reality is a simulation and joins a rebellion against machines."
-  },
-  "Gladiator": {
-    image: "images/gladiator.png",
-    description: "A betrayed Roman general seeks vengeance in the arena."
-  },
-  "Fast and the Furious": {
-    image: "images/fast-and-furious.png",
-    description: "Street racers get tangled in heists, loyalty, and high-octane action."
-  },
-  "Scarface": {
-    image: "images/scarface.png",
-    description: "An ambitious Cuban immigrant rises to power in Miami's drug underworld."
-  },
-  "Lord of the Rings": {
-    image: "images/lord-of-the-rings.png",
-    description: "A hobbit must destroy a powerful ring to save Middle-earth from darkness."
-  },
-  "Star Wars": {
-    image: "images/star-wars.png",
-    description: "A farm boy joins a rebellion to defeat an evil empire in a galaxy far, far away."
-  },
-  "Saving Private Ryan": {
-    image: "images/saving-private-ryan.png",
-    description: "A WWII squad searches for a missing soldier behind enemy lines."
-  },
-  "X-Men": {
-    image: "images/x-men.png",
-    description: "Mutants with extraordinary powers fight for acceptance in a divided world."
-  },
-  "Men in Black": {
-    image: "images/men-in-black.png",
-    description: "Agents protect Earth from alien threats while keeping their existence secret."
-  }
-},
-
-drama: {
-  "The Green Mile": {
-    image: "images/the-green-mile.png",
-    description: "A death row inmate possesses miraculous powers that change lives forever."
-  },
-  "The Shawshank Redemption": {
-    image: "images/shawshank-redemption.png",
-    description: "A banker wrongly imprisoned forms a life-changing friendship behind bars."
-  },
-  "The Godfather": {
-    image: "images/the-godfather.png",
-    description: "A mafia family navigates power, loyalty, and legacy in a criminal empire."
-  },
-  "Schindler's List": {
-    image: "images/schindlers-list.png",
-    description: "A businessman saves hundreds of Jews during the Holocaust by employing them."
-  },
-  "Catch Me If You Can": {
-    image: "images/catch-me-if-you-can.png",
-    description: "A teenage con artist eludes the FBI while impersonating professionals."
-  },
-  "A Beautiful Mind": {
-    image: "images/a-beautiful-mind.png",
-    description: "A brilliant mathematician battles schizophrenia while making groundbreaking discoveries."
-  }
-}
 
 
 // Cache elements
