@@ -12,21 +12,21 @@
     <p>Choose your vibe and let the magic happen.</p>
   </header>
 
-<main>
-  <section class="category-selector">
-    <h2>Select a Genre</h2>
-    <div class="buttons">
-      <button class="genre-btn foreign" data-genre="foreign">Foreign</button>
-      <button class="genre-btn horror" data-genre="horror">Horror</button>
-      <button class="genre-btn comedy" data-genre="comedy">Comedy</button>
-      <button class="genre-btn romance" data-genre="romance">Romance</button>
-      <button class="genre-btn action" data-genre="action">Action</button>
-      <button class="genre-btn drama" data-genre="drama">Drama</button>
-    </div>
-  </section>
-</main>
+  <main>
+    <!-- Genre Selection -->
+    <section class="category-selector">
+      <h2>Select a Genre</h2>
+      <div class="buttons">
+        <button class="genre-btn foreign" data-genre="foreign">Foreign</button>
+        <button class="genre-btn horror" data-genre="horror">Horror</button>
+        <button class="genre-btn comedy" data-genre="comedy">Comedy</button>
+        <button class="genre-btn romance" data-genre="romance">Romance</button>
+        <button class="genre-btn action" data-genre="action">Action</button>
+        <button class="genre-btn drama" data-genre="drama">Drama</button>
+      </div>
+    </section>
 
-      <!-- Mood Quiz -->
+    <!-- Mood Quiz -->
     <section class="quiz-section">
       <h2>🎥 Movie Mood Quiz</h2>
       <form id="movie-quiz">
@@ -57,30 +57,12 @@
       </form>
     </section>
 
-
-
-
-       <template id="movie-template">
-  <div class="movie-card">
-    <h3 class="title"></h3>
-    <p class="description"></p>
-  </div>
-</template>
-
+    <!-- Movie Display -->
     <section class="movie-display">
       <h2>Your Movie Pick</h2>
       <div id="movie-card" class="hidden">
         <h3 id="movie-title"></h3>
         <img id="movie-image" src="" alt="Movie Poster" />
-        <p id="movie-description"></p>
-      </div>
-    </section>
-   <!-- Movie Display -->
-    <section class="movie-display">
-      <h2>Your Movie Pick</h2>
-      <div id="movie-card" class="hidden">
-        <h3 id="movie-title"></h3>
-        <img id="movie-image" src="" alt="Movie Poster" style="display: none;" />
         <p id="movie-description"></p>
       </div>
     </section>
@@ -90,7 +72,7 @@
       <button id="surprise-btn">🎲 Surprise Me!</button>
     </section>
 
-    <!-- Suggestions List (Optional) -->
+    <!-- Suggestions List -->
     <section>
       <ul id="suggestions"></ul>
     </section>
