@@ -62,6 +62,11 @@
 Creative Technologist & Full-Stack Developer  
 Blending storytelling, branding, and modular code to build immersive web experiences.
 
+• 	✅ Known issue:  and  images not loading despite correct paths.
+• 	🔍 Troubleshooting steps taken: confirmed file names, extensions, folder structure, and DevTools inspection.
+• 	🧠 Hypothesis: Possible encoding or browser caching issue—worth revisiting later.
+• 	💡 Future fix ideas: Refactor image loading logic to include fallback checks or use  to validate asset presence before rendering.
+
 
 📬 Feedback & Collaboration
 
