@@ -9,7 +9,7 @@ const movieDetails = {
       description: "An orphan from Mumbai surprises everyone on a game show, revealing his life story."
     },
     "Crouching Tiger Hidden Dragon": {
-      image: "images/crouching-tiger.png",
+      image: "images/crouching-tiger-hidden-dragon.png",
       description: "Two warriors chase a stolen sword and confront their past in a world of martial arts and mysticism."
     },
     "Parasite": {
@@ -25,7 +25,7 @@ const movieDetails = {
       description: "Two boys grow up in a violent Brazilian neighborhood and take different paths."
     },
     "Kabhi Khushi Kabhie Gham": {
-      image: "images/k3g.png",
+      image: "images/kabi-kushi-kabi-gam.png",
       description: "A family saga of love, tradition, and reconciliation across generations."
     },
     "Pan's Labyrinth": {
@@ -48,11 +48,11 @@ const movieDetails = {
       description: "A cursed videotape brings death to anyone who watches it unless they solve its mystery."
     },
     "IT": {
-      image: "images/it.png",
+      image: "images/IT.png",
       description: "A shape-shifting clown terrorizes children in a small town, feeding on their fears."
     },
     "A Nightmare on Elm Street": {
-      image: "images/nightmare-on-elm-street.png",
+      image: "images/anightmareonelmstreet.png",
       description: "Teens are hunted in their dreams by a vengeful spirit with a bladed glove."
     },
     "The Others": {
@@ -153,7 +153,7 @@ const movieDetails = {
 
   action: {
     "The Matrix": {
-      image: "images/the-matrix.png",
+      image:"images/the-matrix.png",
       description: "A hacker discovers reality is a simulation and joins a rebellion against machines."
     },
     "Gladiator": {
@@ -161,7 +161,7 @@ const movieDetails = {
       description: "A betrayed Roman general seeks vengeance in the arena."
     },
     "Fast and the Furious": {
-      image: "images/fast-and-furious.png",
+      image: "images/the-fast-and-furious.png",
       description: "Street racers get tangled in heists, loyalty, and high-octane action."
     },
     "Scarface": {
@@ -181,7 +181,7 @@ const movieDetails = {
       description: "A WWII squad searches for a missing soldier behind enemy lines."
     },
     "X-Men": {
-      image: "images/x-men.png",
+      image: "images/xmen.png",
       description: "Mutants with extraordinary powers fight for acceptance in a divided world."
     },
     "Men in Black": {
@@ -196,7 +196,7 @@ const movieDetails = {
       description: "A death row inmate possesses miraculous powers that change lives forever."
     },
     "The Shawshank Redemption": {
-      image: "images/shawshank-redemption.png",
+      image: "images/the-shawshank-redemption.png",
       description: "A banker wrongly imprisoned forms a life-changing friendship behind bars."
     },
     "The Godfather": {
@@ -216,26 +216,29 @@ const movieDetails = {
       description: "A brilliant mathematician battles schizophrenia while making groundbreaking discoveries."
     }
   }
-};
-
+}
 
 // Cache elements
 const genreButtons = document.querySelectorAll("button[data-genre]");
 const movieCard = document.getElementById("movie-card");
 const title = document.getElementById("movie-title");
 const image = document.getElementById("movie-image");
-const description = document.getElementById("movie-description"); // Optional
+const description = document.getElementById("movie-description");
 const surpriseBtn = document.getElementById("surprise-btn");
 const suggestionList = document.getElementById("suggestions");
 const template = document.getElementById("movie-template");
 const movieDisplay = document.getElementById("movie-display");
 const form = document.getElementById("movie-quiz");
 
-// DOM navigation example
-const firstGenre = genreButtons[0].parentNode.firstChild;
-const lastGenre = genreButtons[0].parentNode.lastChild;
-const nextGenre = genreButtons[0].nextElementSibling;
-
+// Movie titles grouped by genre
+const movies = {
+  foreign: ["Spirited Away", "Slumdog Millionaire", "Crouching Tiger Hidden Dragon", "Parasite", "Animal", "City of God", "Kabhi Khushi Kabhie Gham", "Pan's Labyrinth"],
+  horror: ["The Shining", "Saw", "The Ring", "IT", "A Nightmare on Elm Street", "The Others", "Carrie", "The Exorcist", "Scream"],
+  comedy: ["Mrs. Doubtfire", "Liar Liar", "Napoleon Dynamite", "White Chicks", "Friday", "Bad Boys", "American Pie", "Beetlejuice", "Rush Hour"],
+  romance: ["The Notebook", "Titanic", "Dirty Dancing", "Ghost", "Cry Baby", "Casablanca", "Jerry Maguire", "Pretty Woman", "My Girl"],
+  action: ["The Matrix", "Gladiator", "Fast and the Furious", "Scarface", "Lord of the Rings", "Star Wars", "Saving Private Ryan", "X-Men", "Men in Black"],
+  drama: ["The Green Mile", "The Shawshank Redemption", "The Godfather", "Schindler's List", "Catch Me If You Can", "A Beautiful Mind"]
+};
 
 // Genre button logic
 genreButtons.forEach(button => {
@@ -243,10 +246,12 @@ genreButtons.forEach(button => {
     const genre = button.dataset.genre;
     const genreList = movies[genre];
     const randomMovie = genreList[Math.floor(Math.random() * genreList.length)];
+    const details = movieDetails[genre]?.[randomMovie];
 
     title.textContent = randomMovie;
-    image.setAttribute("src", "poster.jpg"); // Placeholder
-    description.textContent = ""; // Add later
+    image.setAttribute("src", details?.image || "images/default.jpg");
+    image.alt = `${randomMovie} Poster`;
+    description.textContent = details?.description || "No description available.";
     movieCard.className = `genre-${genre}`;
     movieCard.classList.remove("hidden");
 
@@ -256,12 +261,12 @@ genreButtons.forEach(button => {
     suggestionList.appendChild(newItem);
 
     // Clone template
-   const clone = template.content.cloneNode(true);
-clone.querySelector(".title").textContent = randomMovie;
-if (details?.description) {
-  clone.querySelector(".description").textContent = details.description;
-}
-movieDisplay.appendChild(clone);
+    const clone = template.content.cloneNode(true);
+    clone.querySelector(".title").textContent = randomMovie;
+    if (details?.description) {
+      clone.querySelector(".description").textContent = details.description;
+    }
+    movieDisplay.appendChild(clone);
   });
 });
 
@@ -269,7 +274,6 @@ movieDisplay.appendChild(clone);
 surpriseBtn.addEventListener("click", () => {
   const allMovies = Object.values(movies).flat();
   const randomMovie = allMovies[Math.floor(Math.random() * allMovies.length)];
-
   const genre = Object.keys(movies).find(key => movies[key].includes(randomMovie));
   const details = movieDetails[genre]?.[randomMovie];
 
@@ -283,8 +287,7 @@ surpriseBtn.addEventListener("click", () => {
   alert("Enjoy your movie!");
 });
 
-
-//event listener
+// Quiz form logic
 form.addEventListener("submit", e => {
   e.preventDefault();
 
@@ -308,7 +311,7 @@ form.addEventListener("submit", e => {
   title.textContent = randomMovie;
   image.setAttribute("src", details?.image || "images/default.jpg");
   image.alt = `${randomMovie} Poster`;
-  description.textContent = details?.description || "";
+  description.textContent = details?.description || "No description available.";
   movieCard.className = `genre-${genre}`;
   movieCard.classList.remove("hidden");
 });
